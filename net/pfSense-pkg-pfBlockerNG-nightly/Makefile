@@ -20,8 +20,8 @@ RUN_DEPENDS=	${LOCALBASE}/bin/mmdblookup:net/libmaxminddb \
 USES=		go:1.27+,modules,no_targets php python
 
 NO_ARCH=	yes
-# One static FreeBSD pfb-dns, pfb-core and pfb_crowdsec per architecture; each one's launcher picks this machine's.
-NO_ARCH_IGNORE=	pfb-dns pfb-core pfb_crowdsec
+# One static FreeBSD pfb-core and pfb_crowdsec per architecture; each one's launcher picks this machine's.
+NO_ARCH_IGNORE=	pfb-core pfb_crowdsec
 
 CONFLICTS=	pfSense-pkg-pfBlockerNG pfSense-pkg-pfBlockerNG-testing pfSense-pkg-pfBlockerNG-edge
 
@@ -34,7 +34,7 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	pfBlockerNG
 GH_PROJECT=	pfBlockerNG
 GH_TAGNAME=	v${PORTVERSION}
-# The vendored modules of go/go.mod, the one Go module pfb-dns, pfb-core and pfb_crowdsec build from
+# The vendored modules of go/go.mod, the one Go module pfb-core and pfb_crowdsec build from
 # (files/modules.txt, pfBlockerNG#4303); the modules sit beside src/ (= WRKSRC).
 GH_TUPLE=	dustin:go-humanize:v1.1.0:dustin_go_humanize/../go/vendor/github.com/dustin/go-humanize \
 		gaissmai:bart:v0.30.0:gaissmai_bart/../go/vendor/github.com/gaissmai/bart \
@@ -96,12 +96,6 @@ do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/www/shortcuts
 	${MKDIR} ${STAGEDIR}/var/unbound
 	${MKDIR} ${STAGEDIR}${DATADIR}
-	${MKDIR} ${STAGEDIR}${PREFIX}/pkg/pfblockerng/dns_proxy/bin/freebsd-amd64 \
-		${STAGEDIR}${PREFIX}/pkg/pfblockerng/dns_proxy/bin/freebsd-arm64
-	${INSTALL_PROGRAM} ${WRKDIR}/pfb-dns/freebsd-amd64/pfb-dns \
-		${STAGEDIR}${PREFIX}/pkg/pfblockerng/dns_proxy/bin/freebsd-amd64
-	${INSTALL_PROGRAM} ${WRKDIR}/pfb-dns/freebsd-arm64/pfb-dns \
-		${STAGEDIR}${PREFIX}/pkg/pfblockerng/dns_proxy/bin/freebsd-arm64
 	${MKDIR} ${STAGEDIR}${PREFIX}/pkg/pfblockerng/core/bin/freebsd-amd64 \
 		${STAGEDIR}${PREFIX}/pkg/pfblockerng/core/bin/freebsd-arm64
 	${INSTALL_PROGRAM} ${WRKDIR}/pfb-dns/freebsd-amd64/pfb-core \
