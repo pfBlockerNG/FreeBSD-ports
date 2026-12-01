@@ -45,9 +45,11 @@ GH_TUPLE=	dustin:go-humanize:v1.1.0:dustin_go_humanize/../go/vendor/github.com/d
 		golang:text:v0.44.0:golang_text/../go/vendor/golang.org/x/text \
 		google:uuid:v1.6.0:google_uuid/../go/vendor/github.com/google/uuid \
 		mattn:go-isatty:v0.0.24:mattn_go_isatty/../go/vendor/github.com/mattn/go-isatty \
+		maypok86:otter:v2.4.0:maypok86_otter/../go/vendor/github.com/maypok86/otter/v2 \
 		ncruces:go-strftime:v1.1.0:ncruces_go_strftime/../go/vendor/github.com/ncruces/go-strftime \
 		oschwald:maxminddb-golang:v2.9.0:oschwald_maxminddb_golang/../go/vendor/github.com/oschwald/maxminddb-golang/v2 \
 		pires:go-proxyproto:v0.15.0:pires_go_proxyproto/../go/vendor/github.com/pires/go-proxyproto \
+		quic-go:qpack:v0.6.0:quic_go_qpack/../go/vendor/github.com/quic-go/qpack \
 		quic-go:quic-go:v0.64.0:quic_go_quic_go/../go/vendor/github.com/quic-go/quic-go \
 		remyoudompheng:bigfft:24d4a6f8daec:remyoudompheng_bigfft/../go/vendor/github.com/remyoudompheng/bigfft \
 		zeebo:xxh3:e05079abbd7d:zeebo_xxh3/../go/vendor/github.com/zeebo/xxh3
