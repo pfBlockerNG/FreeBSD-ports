@@ -20,8 +20,8 @@ RUN_DEPENDS=	${LOCALBASE}/bin/mmdblookup:net/libmaxminddb \
 USES=		go:1.27+,modules,no_targets php python
 
 NO_ARCH=	yes
-# One static FreeBSD pfb-dns, pfb-core and pfb_crowdsec per architecture; each one's launcher picks this machine's.
-NO_ARCH_IGNORE=	pfb-dns pfb-core pfb_crowdsec
+# One static FreeBSD pfb-core and pfb_crowdsec per architecture; each one's launcher picks this machine's.
+NO_ARCH_IGNORE=	pfb-core pfb_crowdsec
 
 CONFLICTS=	pfSense-pkg-pfBlockerNG pfSense-pkg-pfBlockerNG-testing pfSense-pkg-pfBlockerNG-edge
 
@@ -34,7 +34,7 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	pfBlockerNG
 GH_PROJECT=	pfBlockerNG
 GH_TAGNAME=	v${PORTVERSION}
-# The vendored modules of go/go.mod, the one Go module pfb-dns, pfb-core and pfb_crowdsec build from
+# The vendored modules of go/go.mod, the one Go module pfb-core and pfb_crowdsec build from
 # (files/modules.txt, pfBlockerNG#4303); the modules sit beside src/ (= WRKSRC).
 GH_TUPLE=	dustin:go-humanize:v1.1.0:dustin_go_humanize/../go/vendor/github.com/dustin/go-humanize \
 		gaissmai:bart:v0.30.0:gaissmai_bart/../go/vendor/github.com/gaissmai/bart \
@@ -45,9 +45,11 @@ GH_TUPLE=	dustin:go-humanize:v1.1.0:dustin_go_humanize/../go/vendor/github.com/d
 		golang:text:v0.44.0:golang_text/../go/vendor/golang.org/x/text \
 		google:uuid:v1.6.0:google_uuid/../go/vendor/github.com/google/uuid \
 		mattn:go-isatty:v0.0.24:mattn_go_isatty/../go/vendor/github.com/mattn/go-isatty \
+		maypok86:otter:v2.4.0:maypok86_otter/../go/vendor/github.com/maypok86/otter/v2 \
 		ncruces:go-strftime:v1.1.0:ncruces_go_strftime/../go/vendor/github.com/ncruces/go-strftime \
 		oschwald:maxminddb-golang:v2.9.0:oschwald_maxminddb_golang/../go/vendor/github.com/oschwald/maxminddb-golang/v2 \
 		pires:go-proxyproto:v0.15.0:pires_go_proxyproto/../go/vendor/github.com/pires/go-proxyproto \
+		quic-go:qpack:v0.6.0:quic_go_qpack/../go/vendor/github.com/quic-go/qpack \
 		quic-go:quic-go:v0.64.0:quic_go_quic_go/../go/vendor/github.com/quic-go/quic-go \
 		remyoudompheng:bigfft:24d4a6f8daec:remyoudompheng_bigfft/../go/vendor/github.com/remyoudompheng/bigfft \
 		zeebo:xxh3:e05079abbd7d:zeebo_xxh3/../go/vendor/github.com/zeebo/xxh3
@@ -96,12 +98,6 @@ do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/www/shortcuts
 	${MKDIR} ${STAGEDIR}/var/unbound
 	${MKDIR} ${STAGEDIR}${DATADIR}
-	${MKDIR} ${STAGEDIR}${PREFIX}/pkg/pfblockerng/dns_proxy/bin/freebsd-amd64 \
-		${STAGEDIR}${PREFIX}/pkg/pfblockerng/dns_proxy/bin/freebsd-arm64
-	${INSTALL_PROGRAM} ${WRKDIR}/pfb-dns/freebsd-amd64/pfb-dns \
-		${STAGEDIR}${PREFIX}/pkg/pfblockerng/dns_proxy/bin/freebsd-amd64
-	${INSTALL_PROGRAM} ${WRKDIR}/pfb-dns/freebsd-arm64/pfb-dns \
-		${STAGEDIR}${PREFIX}/pkg/pfblockerng/dns_proxy/bin/freebsd-arm64
 	${MKDIR} ${STAGEDIR}${PREFIX}/pkg/pfblockerng/core/bin/freebsd-amd64 \
 		${STAGEDIR}${PREFIX}/pkg/pfblockerng/core/bin/freebsd-arm64
 	${INSTALL_PROGRAM} ${WRKDIR}/pfb-dns/freebsd-amd64/pfb-core \
