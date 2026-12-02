@@ -101,8 +101,6 @@ do-install:
 		${STAGEDIR}${PREFIX}/etc/rc.d
 	${INSTALL_SCRIPT} ${WRKSRC}${PREFIX}/pkg/pfblockerng/*.sh \
 		${STAGEDIR}${PREFIX}/pkg/pfblockerng
-	${INSTALL_SCRIPT} ${WRKSRC}${PREFIX}/pkg/pfblockerng/*.py \
-		${STAGEDIR}${PREFIX}/pkg/pfblockerng
 	${INSTALL_SCRIPT} ${WRKSRC}${PREFIX}/pkg/pfblockerng/list_scripts/*.sh \
 		${STAGEDIR}${PREFIX}/pkg/pfblockerng/list_scripts
 	${INSTALL_SCRIPT} ${WRKSRC}${PREFIX}/pkg/pfblockerng/pfb_unbound_include.inc \
