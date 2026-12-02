@@ -12,12 +12,9 @@ RUN_DEPENDS=	${LOCALBASE}/bin/mmdblookup:net/libmaxminddb \
 		${LOCALBASE}/bin/grepcidr:net-mgmt/grepcidr \
 		${LOCALBASE}/bin/iprange:net-mgmt/iprange \
 		${LOCALBASE}/bin/jq:textproc/jq \
-		${LOCALBASE}/bin/rsync:net/rsync \
-		${PYTHON_PKGNAMEPREFIX}sqlite3>0:databases/py-sqlite3@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}maxminddb>0:net/py-maxminddb@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}charset-normalizer>0:textproc/py-charset-normalizer@${PY_FLAVOR}
+		${LOCALBASE}/bin/rsync:net/rsync
 
-USES=		go:1.27+,modules,no_targets php python
+USES=		go:1.27+,modules,no_targets php python:build
 
 NO_ARCH=	yes
 # One static FreeBSD pfb-core per architecture; its launcher picks this machine's.
@@ -68,8 +65,6 @@ PLIST_DIRS=	/var/unbound /etc/inc/priv /etc/inc
 post-extract:
 	@${SED} -i '' 's|%%PKGNAME%%|${PORTNAME:S/pfSense-pkg-//}|g' \
 		${WRKSRC}/usr/local/share/pfSense-pkg-pfBlockerNG/info.xml
-	@${REINPLACE_CMD} -i '' -e 's|%%PYTHON_SUFFIX%%|${PYTHON_SUFFIX}|g' \
-		${WRKSRC}/usr/local/pkg/pfblockerng/pfb_python.sh
 	@mv ${WRKSRC}/usr/local/share/pfSense-pkg-pfBlockerNG \
 		${WRKSRC}/usr/local/share/${PORTNAME}
 
