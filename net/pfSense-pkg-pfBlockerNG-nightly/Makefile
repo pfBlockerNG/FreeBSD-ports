@@ -7,9 +7,7 @@ COMMENT=	pfSense package pfBlockerNG
 
 LICENSE=	APACHE20
 
-RUN_DEPENDS=	${LOCALBASE}/bin/iprange:net-mgmt/iprange \
-		${LOCALBASE}/bin/jq:textproc/jq \
-		${LOCALBASE}/bin/rsync:net/rsync
+RUN_DEPENDS=	${LOCALBASE}/bin/rsync:net/rsync
 
 USES=		go:1.27+,modules,no_targets php python:build
 
@@ -36,6 +34,7 @@ GH_TUPLE=	gaissmai:bart:v0.30.0:gaissmai_bart/../go/vendor/github.com/gaissmai/b
 		golang:net:v0.62.0:golang_net/../go/vendor/golang.org/x/net \
 		golang:sys:v0.50.0:golang_sys/../go/vendor/golang.org/x/sys \
 		golang:text:v0.44.0:golang_text/../go/vendor/golang.org/x/text \
+		google:starlark-go:9e0f10d6a215:google_starlark_go/../go/vendor/go.starlark.net \
 		maypok86:otter:v2.4.0:maypok86_otter/../go/vendor/github.com/maypok86/otter/v2 \
 		ncruces:go-sqlite3:v0.38.2:ncruces_go_sqlite3/../go/vendor/github.com/ncruces/go-sqlite3 \
 		ncruces:go-sqlite3-wasm:v6.7.35401:ncruces_go_sqlite3_wasm/../go/vendor/github.com/ncruces/go-sqlite3-wasm/v6 \
@@ -93,7 +92,7 @@ do-install:
 		${STAGEDIR}${PREFIX}/etc/rc.d
 	${INSTALL_SCRIPT} ${WRKSRC}${PREFIX}/pkg/pfblockerng/*.sh \
 		${STAGEDIR}${PREFIX}/pkg/pfblockerng
-	${INSTALL_SCRIPT} ${WRKSRC}${PREFIX}/pkg/pfblockerng/list_scripts/*.sh \
+	${INSTALL_DATA} ${WRKSRC}${PREFIX}/pkg/pfblockerng/list_scripts/*.star \
 		${STAGEDIR}${PREFIX}/pkg/pfblockerng/list_scripts
 	${INSTALL_SCRIPT} ${WRKSRC}${PREFIX}/pkg/pfblockerng/pfb_unbound_include.inc \
 		${STAGEDIR}${PREFIX}/pkg/pfblockerng

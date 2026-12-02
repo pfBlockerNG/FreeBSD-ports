@@ -75,6 +75,15 @@ github.com/quic-go/quic-go/quicvarint
 # github.com/zeebo/xxh3 v1.1.1-0.20261118193009-e05079abbd7d
 ## explicit; go 1.22
 github.com/zeebo/xxh3
+# go.starlark.net v0.0.0-20261130202016-9e0f10d6a215
+## explicit; go 1.25.0
+go.starlark.net/internal/compile
+go.starlark.net/internal/spell
+go.starlark.net/lib/json
+go.starlark.net/resolve
+go.starlark.net/starlark
+go.starlark.net/starlarkstruct
+go.starlark.net/syntax
 # go4.org/netipx v0.0.0-20260823151212-3075585bcbeb
 ## explicit; go 1.18
 go4.org/netipx
