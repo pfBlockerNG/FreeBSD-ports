@@ -1,5 +1,5 @@
 PORTNAME=	pfSense-pkg-pfBlockerNG
-PORTVERSION=	3.3.16
+PORTVERSION=	3.3.17
 CATEGORIES=	net
 
 MAINTAINER=	coreteam@pfsense.org
