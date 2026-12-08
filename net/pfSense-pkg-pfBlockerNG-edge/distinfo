@@ -1,6 +1,6 @@
-TIMESTAMP = 1796733522
-SHA256 (pfSense-pkg-pfBlockerNG-edge/pfBlockerNG-pfBlockerNG-4.0.0.b7-v4.0.0.b7_GH0.tar.gz) = fac52287c4a44b1517570f95924921d4a3edd85d84617931c8173cde9887177f
-SIZE (pfSense-pkg-pfBlockerNG-edge/pfBlockerNG-pfBlockerNG-4.0.0.b7-v4.0.0.b7_GH0.tar.gz) = 12636671
+TIMESTAMP = 1796772272
+SHA256 (pfSense-pkg-pfBlockerNG-edge/pfBlockerNG-pfBlockerNG-4.0.0.b8-v4.0.0.b8_GH0.tar.gz) = 14ff0d02cb43be84b14cd3f079ee10da4cabccb53097aa87e217b5f98bea9773
+SIZE (pfSense-pkg-pfBlockerNG-edge/pfBlockerNG-pfBlockerNG-4.0.0.b8-v4.0.0.b8_GH0.tar.gz) = 12655606
 SHA256 (pfSense-pkg-pfBlockerNG-edge/golang-crypto-v0.54.0_GH0.tar.gz) = 030fb94a7d930ee06fa0234320101c9feffd5f68f8e936fd0c420110fb9bca49
 SIZE (pfSense-pkg-pfBlockerNG-edge/golang-crypto-v0.54.0_GH0.tar.gz) = 2158641
 SHA256 (pfSense-pkg-pfBlockerNG-edge/golang-net-v0.56.0_GH0.tar.gz) = c2097a7d1043e482386bf71f4df9d4e269685809ad057e1c42fa58e5dd8ff4ec
