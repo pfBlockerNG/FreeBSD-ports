@@ -36,11 +36,11 @@ GH_ACCOUNT=	pfBlockerNG
 GH_PROJECT=	pfBlockerNG
 GH_TAGNAME=	v${PORTVERSION}
 # go/pfb_dns_gateway's vendored modules (files/modules.txt); the module sits beside src/ (= WRKSRC).
-GH_TUPLE=	golang:crypto:v0.54.0:golang_crypto/../go/pfb_dns_gateway/vendor/golang.org/x/crypto \
-		golang:net:v0.56.0:golang_net/../go/pfb_dns_gateway/vendor/golang.org/x/net \
-		golang:sys:v0.47.0:golang_sys/../go/pfb_dns_gateway/vendor/golang.org/x/sys \
-		pires:go-proxyproto:v0.15.0:pires_go_proxyproto/../go/pfb_dns_gateway/vendor/github.com/pires/go-proxyproto \
-		quic-go:quic-go:v0.64.0:quic_go_quic_go/../go/pfb_dns_gateway/vendor/github.com/quic-go/quic-go
+GH_TUPLE=	golang:crypto:v0.61.0:golang_crypto/../go/pfb_dns_gateway/vendor/golang.org/x/crypto \
+		golang:net:v0.65.0:golang_net/../go/pfb_dns_gateway/vendor/golang.org/x/net \
+		golang:sys:v0.51.0:golang_sys/../go/pfb_dns_gateway/vendor/golang.org/x/sys \
+		pires:go-proxyproto:v0.16.0:pires_go_proxyproto/../go/pfb_dns_gateway/vendor/github.com/pires/go-proxyproto \
+		quic-go:quic-go:v0.66.0:quic_go_quic_go/../go/pfb_dns_gateway/vendor/github.com/quic-go/quic-go
 DIST_SUBDIR=	${PORTNAME}
 
 # GitHub extracts to <project>-<version>/; production files live under src/
