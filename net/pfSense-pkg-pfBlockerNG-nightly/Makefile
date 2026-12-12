@@ -30,20 +30,20 @@ GH_TAGNAME=	v${PORTVERSION}
 # (files/modules.txt, pfBlockerNG#4303); the modules sit beside src/ (= WRKSRC).
 GH_TUPLE=	gaissmai:bart:v0.30.0:gaissmai_bart/../go/vendor/github.com/gaissmai/bart \
 		go4org:netipx:3075585bcbeb:go4org_netipx/../go/vendor/go4.org/netipx \
-		golang:crypto:v0.59.0:golang_crypto/../go/vendor/golang.org/x/crypto \
-		golang:net:v0.62.0:golang_net/../go/vendor/golang.org/x/net \
-		golang:sys:v0.50.0:golang_sys/../go/vendor/golang.org/x/sys \
-		golang:text:v0.44.0:golang_text/../go/vendor/golang.org/x/text \
-		google:starlark-go:9e0f10d6a215:google_starlark_go/../go/vendor/go.starlark.net \
+		golang:crypto:v0.61.0:golang_crypto/../go/vendor/golang.org/x/crypto \
+		golang:net:v0.65.0:golang_net/../go/vendor/golang.org/x/net \
+		golang:sys:v0.51.0:golang_sys/../go/vendor/golang.org/x/sys \
+		golang:text:v0.45.0:golang_text/../go/vendor/golang.org/x/text \
+		google:starlark-go:d911e04ae551:google_starlark_go/../go/vendor/go.starlark.net \
 		maypok86:otter:v2.4.0:maypok86_otter/../go/vendor/github.com/maypok86/otter/v2 \
-		ncruces:go-sqlite3:v0.38.2:ncruces_go_sqlite3/../go/vendor/github.com/ncruces/go-sqlite3 \
-		ncruces:go-sqlite3-wasm:v6.7.35401:ncruces_go_sqlite3_wasm/../go/vendor/github.com/ncruces/go-sqlite3-wasm/v6 \
+		ncruces:go-sqlite3:v0.39.0:ncruces_go_sqlite3/../go/vendor/github.com/ncruces/go-sqlite3 \
+		ncruces:go-sqlite3-wasm:v6.8.35500:ncruces_go_sqlite3_wasm/../go/vendor/github.com/ncruces/go-sqlite3-wasm/v6 \
 		ncruces:julianday:v1.0.0:ncruces_julianday/../go/vendor/github.com/ncruces/julianday \
-		oschwald:maxminddb-golang:v2.9.0:oschwald_maxminddb_golang/../go/vendor/github.com/oschwald/maxminddb-golang/v2 \
-		pires:go-proxyproto:v0.15.0:pires_go_proxyproto/../go/vendor/github.com/pires/go-proxyproto \
+		oschwald:maxminddb-golang:v2.9.1:oschwald_maxminddb_golang/../go/vendor/github.com/oschwald/maxminddb-golang/v2 \
+		pires:go-proxyproto:v0.16.0:pires_go_proxyproto/../go/vendor/github.com/pires/go-proxyproto \
 		quic-go:qpack:v0.6.0:quic_go_qpack/../go/vendor/github.com/quic-go/qpack \
-		quic-go:quic-go:v0.64.0:quic_go_quic_go/../go/vendor/github.com/quic-go/quic-go \
-		zeebo:xxh3:e05079abbd7d:zeebo_xxh3/../go/vendor/github.com/zeebo/xxh3
+		quic-go:quic-go:v0.66.0:quic_go_quic_go/../go/vendor/github.com/quic-go/quic-go \
+		zeebo:xxh3:v1.2.0:zeebo_xxh3/../go/vendor/github.com/zeebo/xxh3
 DIST_SUBDIR=	${PORTNAME}
 
 # GitHub extracts to <project>-<version>/; production files live under src/
