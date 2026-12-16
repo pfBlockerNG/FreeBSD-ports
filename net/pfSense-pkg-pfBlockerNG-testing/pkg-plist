@@ -59,6 +59,12 @@ www/pfblockerng/pfblockerng_sync.php
 www/pfblockerng/pfblockerng_threats.php
 www/pfblockerng/pfblockerng_update.php
 www/pfblockerng/pfblockerng_software.php
+www/pfblockerng/vendor/charts/LICENSES.md
+www/pfblockerng/vendor/charts/MANIFEST.sha256
+www/pfblockerng/vendor/charts/d3.min.js
+www/pfblockerng/vendor/charts/d3pie.min.js
+www/pfblockerng/vendor/charts/nv.d3.min.css
+www/pfblockerng/vendor/charts/nv.d3.min.js
 www/pfblockerng/www/dnsbl_default.php
 www/pfblockerng/www/index.php
 www/widgets/include/widget-pfblockerng.inc
