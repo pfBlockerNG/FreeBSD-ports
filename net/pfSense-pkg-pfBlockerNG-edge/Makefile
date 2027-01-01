@@ -1,5 +1,5 @@
 PORTNAME=	pfSense-pkg-pfBlockerNG-edge
-PORTVERSION=	4.0.0.b12
+PORTVERSION=	4.0.0.b13
 CATEGORIES=	net
 
 MAINTAINER=	coreteam@pfsense.org
